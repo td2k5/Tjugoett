@@ -10,13 +10,32 @@ public class ConsoleUi
 
     public void ShowWelcome()
     {
-        Console.WriteLine("==============================");
-        Console.WriteLine("       VÄLKOMMEN TILL");
-        Console.WriteLine("          TJUGOETT");
-        Console.WriteLine("==============================");
+    Console.WriteLine("==============================");
+    Console.WriteLine("       VÄLKOMMEN TILL");
+    Console.WriteLine("          TJUGOETT");
+    Console.WriteLine("==============================");
     }
+    public void ShowSavedPlayers(List<Player> players)
+    {
+    Console.WriteLine();
+    Console.WriteLine("Tidigare spelare har lästs in.");
 
-    public int AskStartOption(bool hasSavedPlayers)
+    foreach (Player player in players)
+    {
+        Console.WriteLine(
+            $"{player.Name}: {player.Wins} vinster, " +
+            $"{player.Losses} förluster, " +
+            $"{player.Pushes} lika."
+        );
+    }
+}
+    public void ShowNewGameMessage()
+    {
+    Console.WriteLine();
+    Console.WriteLine("Ett nytt spel startas!");
+    }
+    
+       public int AskStartOption(bool hasSavedPlayers)
     {
         while (true)
         {
