@@ -29,12 +29,144 @@ Spelarna tävlar mot givaren.
 6. Den spelare som har högst poäng utan att överstiga 21 vinner.
 7. Naturlig tjugoett består av exakt två kort med värdet 21.
 
-## Tekniker
 
-- C#
-- .NET 10
-- JSON för sparning av spelarstatistik
-- Git och GitHub för versionshantering
+## Klassdiagram
+
+```mermaid
+classDiagram
+    class Program {
+        +Main()
+    }
+
+    class Game {
+        -ConsoleUi ui
+        -List~Player~ players
+        -Deck deck
+        -Dealer dealer
+        -GameStorage storage
+        +Start()
+        -SetupPlayers()
+    }
+
+    class Round {
+        -Deck deck
+        -Dealer dealer
+        -ConsoleUi ui
+        +Play(players)
+        -DetermineOutcome(player, dealer)
+    }
+
+    class Participant {
+        <<abstract>>
+        +string Name
+        +Hand Hand
+        +ReceiveCard(card)
+        +ClearHand()
+    }
+
+    class Player {
+        +int Wins
+        +int Losses
+        +int Pushes
+    }
+
+    class Dealer {
+        +ShouldHit() bool
+    }
+
+    class Hand {
+        -List~Card~ cards
+        +AddCard(card)
+        +Clear()
+        +GetValue() int
+        +IsSoft() bool
+        +IsBust() bool
+        +IsBlackjack() bool
+    }
+
+    class Deck {
+        -List~Card~ cards
+        -Random random
+        +Shuffle()
+        +DealCard() Card
+        +PrepareNextRound()
+    }
+
+    class Card {
+        +Suit Suit
+        +Rank Rank
+        +GetValue() int
+    }
+
+    class ConsoleUi {
+        -CardRenderer cardRenderer
+    }
+
+    class CardRenderer {
+        +ShowCard(card)
+        +ShowCards(cards)
+    }
+
+    class GameStorage {
+        +SavePlayers(players)
+        +LoadPlayers() List~Player~
+    }
+
+    class PlayerSaveData {
+        +string Name
+        +int Wins
+        +int Losses
+        +int Pushes
+    }
+
+    class Move {
+        <<enumeration>>
+        Hit
+        Stand
+    }
+
+    class Outcome {
+        <<enumeration>>
+        Win
+        Lose
+        Push
+        Blackjack
+    }
+
+    class Rank {
+        <<enumeration>>
+    }
+
+    class Suit {
+        <<enumeration>>
+        Hearts
+        Diamonds
+        Clubs
+        Spades
+    }
+
+    Participant <|-- Player
+    Participant <|-- Dealer
+    Participant *-- Hand
+    Hand o-- Card
+    Deck o-- Card
+    Card --> Rank
+    Card --> Suit
+    Game --> ConsoleUi
+    Game --> Deck
+    Game --> Dealer
+    Game --> GameStorage
+    Game --> Player
+    Game ..> Round
+    Round --> Deck
+    Round --> Dealer
+    Round --> ConsoleUi
+    Round --> Player
+    Round ..> Move
+    Round ..> Outcome
+    ConsoleUi --> CardRenderer
+    GameStorage ..> PlayerSaveData
+```
 
 ## Så startar du spelet
 
